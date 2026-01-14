@@ -14,6 +14,7 @@ import {
 } from 'chart.js';
 import { Line, Bar, Doughnut } from 'react-chartjs-2';
 import { calculateFullPL, calculateROI, projectYear } from '../utils/calculations';
+import { getReportsData } from '../utils/defaultData';
 import './Reportes.css';
 
 // Register Chart.js components
@@ -31,29 +32,25 @@ ChartJS.register(
 );
 
 function Reportes() {
-    const [data, setData] = useState(null);
+    // Obtener datos (localStorage o por defecto)
+    const [data, setData] = useState(() => getReportsData());
 
+    // Actualizar cuando cambian los datos calculados en localStorage
     useEffect(() => {
-        const saved = localStorage.getItem('calculatedData');
-        if (saved) {
-            try {
-                setData(JSON.parse(saved));
-            } catch (e) {
-                console.error('Error loading data:', e);
-            }
-        }
+        const handleStorageChange = () => {
+            setData(getReportsData());
+        };
+
+        // Escuchar cambios en localStorage desde otras pestañas
+        window.addEventListener('storage', handleStorageChange);
+
+        // También refrescar al montar el componente
+        setData(getReportsData());
+
+        return () => window.removeEventListener('storage', handleStorageChange);
     }, []);
 
-    if (!data) {
-        return (
-            <div className="reportes">
-                <div className="no-data">
-                    <h2>No hay datos disponibles</h2>
-                    <p>Primero completa el Plan Anual Base para ver los reportes.</p>
-                </div>
-            </div>
-        );
-    }
+    // Siempre hay datos disponibles (por defecto o del usuario)
 
     const {
         plData,

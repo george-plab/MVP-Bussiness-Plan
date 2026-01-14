@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { calculateTotal, calculateFullPL, calculateInitialCash, calculateMonthlyCashFlow } from '../utils/calculations';
+import { getPlanData, savePlanData } from '../utils/defaultData';
 import './PlanAnual.css';
 
 // Default empty item generators
@@ -8,48 +9,44 @@ const createExpense = () => ({ id: Date.now(), label: '', amount: '', isFixed: t
 const createLoan = () => ({ id: Date.now(), label: '', monthlyPayment: '' });
 
 function PlanAnual() {
+    // Obtener datos iniciales (localStorage o por defecto)
+    const initialData = getPlanData();
+
     // A) Inversión Inicial
-    const [equity, setEquity] = useState('');
-    const [debt, setDebt] = useState('');
+    const [equity, setEquity] = useState(initialData.equity || '');
+    const [debt, setDebt] = useState(initialData.debt || '');
 
     // B) Gastos Apertura
-    const [openingExpenses, setOpeningExpenses] = useState('');
-    const [amortize3Years, setAmortize3Years] = useState(true);
+    const [openingExpenses, setOpeningExpenses] = useState(initialData.openingExpenses || '');
+    const [amortize3Years, setAmortize3Years] = useState(initialData.amortize3Years ?? true);
 
     // C) Ingresos (mensuales)
-    const [incomes, setIncomes] = useState([createIncome()]);
+    const [incomes, setIncomes] = useState(
+        initialData.incomes?.length ? initialData.incomes : [createIncome()]
+    );
 
     // D) Gastos (mensuales)
-    const [expenses, setExpenses] = useState([createExpense()]);
+    const [expenses, setExpenses] = useState(
+        initialData.expenses?.length ? initialData.expenses : [createExpense()]
+    );
 
     // E) Pagos a Acreedores (múltiples préstamos)
-    const [loans, setLoans] = useState([createLoan()]);
+    const [loans, setLoans] = useState(
+        initialData.loans?.length ? initialData.loans : [createLoan()]
+    );
 
     // F) Impuestos
-    const [taxRate, setTaxRate] = useState('15');
+    const [taxRate, setTaxRate] = useState(initialData.taxRate || '15');
 
     // G) Crecimiento anual
-    const [growthRate, setGrowthRate] = useState('5');
+    const [growthRate, setGrowthRate] = useState(initialData.growthRate || '5');
 
-    // Load from localStorage on mount
+    // Flag para saber si los datos ya fueron cargados inicialmente
+    const [isInitialized, setIsInitialized] = useState(false);
+
+    // Load from localStorage on mount (para sincronizar si hay cambios desde otra pestaña)
     useEffect(() => {
-        const saved = localStorage.getItem('planAnualData');
-        if (saved) {
-            try {
-                const data = JSON.parse(saved);
-                setEquity(data.equity || '');
-                setDebt(data.debt || '');
-                setOpeningExpenses(data.openingExpenses || '');
-                setAmortize3Years(data.amortize3Years ?? true);
-                setIncomes(data.incomes?.length ? data.incomes : [createIncome()]);
-                setExpenses(data.expenses?.length ? data.expenses : [createExpense()]);
-                setLoans(data.loans?.length ? data.loans : [createLoan()]);
-                setTaxRate(data.taxRate || '15');
-                setGrowthRate(data.growthRate || '5');
-            } catch (e) {
-                console.error('Error loading saved data:', e);
-            }
-        }
+        setIsInitialized(true);
     }, []);
 
     // Save to localStorage on changes

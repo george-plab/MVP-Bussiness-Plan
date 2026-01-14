@@ -1,0 +1,56 @@
+{
+   "schema_version": "bp.v1",
+   "currency": "EUR",
+   "assumptions": {
+      "annual_growth_sales": 0.05,
+      "annual_growth_costs": 0.05,
+      "tax_rate": 0.15,
+      "tax_payment_month": 5
+   },
+   "funding": {
+      "equity_initial": 50000,
+      "debt_initial": 0
+   },
+   "one_time": [
+      {
+         "id": "open_001",
+         "category": "Gastos de apertura",
+         "description": "Licencias y alta",
+         "type": "expense",
+         "amount": 5000
+      }
+   ],
+   "monthly_income": [
+      {
+         "id": "inc_001",
+         "category": "Ventas",
+         "description": "Ingresos recurrentes",
+         "type": "income",
+         "amount": 5000,
+         "is_variable": true
+      }
+   ],
+   "monthly_expenses": [
+      {
+         "id": "exp_001",
+         "category": "Alquiler",
+         "description": "Local",
+         "type": "expense",
+         "amount": 1200,
+         "is_variable": false
+      }
+   ],
+   "creditor_payments": [
+      {
+         "id": "debtpay_001",
+         "category": "Préstamos",
+         "description": "Cuota préstamo",
+         "type": "expense",
+         "amount": 300,
+         "is_interest": true
+      }
+   ],
+   "non_cash": {
+      "monthly_amortization": 0
+   }
+}

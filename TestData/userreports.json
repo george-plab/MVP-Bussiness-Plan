@@ -1,0 +1,29 @@
+{
+  "schema_version": "bp.v1",
+  "currency": "EUR",
+  "kpis": {
+    "roi": 0.0,
+    "liquidity_ratio": 0.0,
+    "asset_turnover": 0.0
+  },
+  "pnl_annual": [
+    {
+      "year": 1,
+      "ingresos_brutos": 60000,
+      "gastos_variables": 10000,
+      "gastos_fijos": 15000,
+      "amortizaciones": 0,
+      "intereses": 3600,
+      "mbe": 50000,
+      "bne": 35000,
+      "baii": 35000,
+      "bai": 31400,
+      "impuestos": 4710,
+      "beneficio_neto": 26690
+    }
+  ],
+  "cashflow_monthly": [
+    { "month": "2026-01", "cash_end": 42000 },
+    { "month": "2026-02", "cash_end": 43500 }
+  ]
+}
