@@ -247,7 +247,7 @@ SOFTWARE.
 
 ## 👨‍💻 Autor
 
-Creado con ❤️ usando React + Vite
+Creado con ❤️ Por Víctor Plasin usando React + Vite con la ayuda de ChatGPT y antigravity AI.
 
 ## 🙏 Agradecimientos
 
